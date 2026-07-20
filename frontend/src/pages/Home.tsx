@@ -1,10 +1,18 @@
 import Header from "../components/Header";
 import DashboardCard from "../components/DashboardCard";
+import ProgressCard from "../components/ProgressCard";
 
 function Home() {
   return (
     <>
       <Header />
+
+      <ProgressCard
+  level={1}
+  xp={120}
+  maxXp={500}
+  streak={3}
+/>
 
       <div className="grid gap-6 mt-8 md:grid-cols-2 lg:grid-cols-3">
         <DashboardCard
