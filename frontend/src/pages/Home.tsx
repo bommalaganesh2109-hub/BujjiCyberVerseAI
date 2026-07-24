@@ -5,7 +5,7 @@ import { UserProgressContext } from "../context/UserProgressContext";
 import Header from "../components/Header";
 import DashboardCard from "../components/DashboardCard";
 import ProgressCard from "../components/ProgressCard";
-
+import AchievementCard from "../components/AchievementCard";
 
 
 function Home() {
@@ -62,6 +62,26 @@ const { xp, level, streak, addXp } = progress;
           description="Latest Cyber Security Opportunities"
         />
       </div>
+      <h2 className="mt-10 mb-4 text-2xl font-bold text-cyan-400">
+  🏆 Achievements
+</h2>
+
+<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+  <AchievementCard
+    title="First 100 XP"
+    unlocked={xp >= 100}
+  />
+
+  <AchievementCard
+    title="Level 2"
+    unlocked={level >= 2}
+  />
+
+  <AchievementCard
+    title="Linux Beginner"
+    unlocked={false}
+  />
+</div>
     </>
   );
 }

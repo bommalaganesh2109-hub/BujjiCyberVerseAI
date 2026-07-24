@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 type UserProgressContextType = {
@@ -18,10 +18,17 @@ type UserProgressProviderProps = {
 export function UserProgressProvider({
   children,
 }: UserProgressProviderProps) {
-  const [xp, setXp] = useState(120);
+  const [xp, setXp] = useState(() => {
+  const savedXp = localStorage.getItem("xp");
+  return savedXp ? Number(savedXp) : 120;
+});
   const [streak] = useState(3);
 
   const level = Math.floor(xp / 500) + 1;
+
+  useEffect(() => {
+  localStorage.setItem("xp", xp.toString());
+}, [xp]);
 
   const addXp = (amount: number) => {
     setXp((prevXp) => prevXp + amount);
