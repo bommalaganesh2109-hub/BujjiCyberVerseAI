@@ -6,7 +6,8 @@ import Header from "../components/Header";
 import DashboardCard from "../components/DashboardCard";
 import ProgressCard from "../components/ProgressCard";
 import AchievementCard from "../components/AchievementCard";
-
+import DailyMissionCard from "../components/DailyMissionCard";
+import { initialDailyMissions } from "../data/dailyMissions";
 
 function Home() {
 
@@ -82,6 +83,23 @@ const { xp, level, streak, addXp } = progress;
     unlocked={false}
   />
 </div>
+
+<h2 className="mt-10 mb-4 text-2xl font-bold text-cyan-400">
+  📅 Daily Missions
+</h2>
+
+<div className="space-y-4">
+  {initialDailyMissions.map((mission) => (
+    <DailyMissionCard
+      key={mission.id}
+      title={mission.title}
+      xp={mission.xp}
+      completed={mission.completed}
+      onComplete={() => addXp(mission.xp)}
+    />
+  ))}
+</div>
+
     </>
   );
 }

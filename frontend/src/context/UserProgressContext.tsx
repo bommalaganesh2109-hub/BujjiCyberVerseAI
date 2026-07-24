@@ -1,6 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
+
 type UserProgressContextType = {
   xp: number;
   level: number;
