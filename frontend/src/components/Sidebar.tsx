@@ -1,10 +1,23 @@
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { UserProgressContext } from "../context/UserProgressContext";
 
 function Sidebar() {
+  const progress = useContext(UserProgressContext);
+
+if (!progress) {
+  return null;
+}
+
+const { level, xp } = progress;
   return (
     <aside className="w-72 bg-gray-900 border-r border-gray-800 p-6">
       <h2 className="text-2xl font-bold text-cyan-400">
         🛡️ Bujji
+        <div className="mt-4 rounded-lg bg-gray-800 p-3">
+  <p className="text-yellow-400 font-semibold">⭐ Level {level}</p>
+  <p className="text-cyan-400">🔥 {xp} XP</p>
+</div>
       </h2>
 
       <p className="text-gray-400 text-sm mt-2">
