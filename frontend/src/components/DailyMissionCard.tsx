@@ -19,16 +19,16 @@ function DailyMissionCard({
       </div>
 
       <button
-        onClick={onComplete}
-        disabled={completed}
-        className={`rounded-lg px-4 py-2 font-semibold transition ${
-          completed
-            ? "bg-green-600 text-white"
-            : "bg-cyan-500 text-white hover:bg-cyan-600"
-        }`}
-      >
-        {completed ? "✅ Done" : "Complete"}
-      </button>
+  disabled={completed}
+  onClick={onComplete}
+  className={`rounded-lg px-4 py-2 font-bold text-white ${
+    completed
+      ? "bg-green-600 cursor-not-allowed"
+      : "bg-cyan-500 hover:bg-cyan-600"
+  }`}
+>
+  {completed ? "Completed" : "Complete"}
+</button>
     </div>
   );
 }

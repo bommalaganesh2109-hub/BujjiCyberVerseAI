@@ -8,6 +8,14 @@ import ProgressCard from "../components/ProgressCard";
 import AchievementCard from "../components/AchievementCard";
 import DailyMissionCard from "../components/DailyMissionCard";
 import { initialDailyMissions } from "../data/DailyMissions";
+import StatsCard from "../components/StatsCard";
+import ContinueLearningCard from "../components/ContinueLearningCard";
+import LearningStatsCard from "../components/LearningStatsCard";
+import LearningPathCard from "../components/LearningPathCard";
+import { learningPaths } from "../data/learningPaths";
+import QuickActionsCard from "../components/QuickActionsCard";
+import RecentActivityCard from "../components/RecentActivityCard";
+import { recentActivities } from "../data/recentActivities";
 
 function Home() {
 
@@ -28,6 +36,55 @@ const { xp, level, streak } = progress;
     <>
       <Header />
 
+      
+<div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+
+  <StatsCard
+    icon="⭐"
+    title="Current Level"
+    value={level}
+  />
+
+  <StatsCard
+    icon="⚡"
+    title="Total XP"
+    value={xp}
+  />
+
+  <StatsCard
+    icon="🔥"
+    title="Daily Streak"
+    value={`${streak} Days`}
+  />
+
+  <StatsCard
+    icon="🎯"
+    title="Daily Goal"
+    value="5 Lessons"
+  />
+
+</div>
+
+<ContinueLearningCard
+  title="Networking Fundamentals"
+  progress={35}
+/>
+
+<h2 className="mt-8 mb-4 text-2xl font-bold text-cyan-400">
+  📚 Learning Paths
+</h2>
+
+<div className="grid gap-4 md:grid-cols-2">
+  {learningPaths.map((path) => (
+    <LearningPathCard
+      key={path.id}
+      title={path.title}
+      progress={path.progress}
+      color={path.color}
+    />
+  ))}
+</div>
+
       <ProgressCard
   level={level}
   xp={xp}
@@ -35,14 +92,10 @@ const { xp, level, streak } = progress;
   streak={streak}
 />
 
-<button
-  onClick={() => addXp(100)}
-  className="mt-4 mb-6 rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-white hover:bg-cyan-600"
->
-  +100 XP
-</button>
+<QuickActionsCard />
 
-      <div className="grid gap-6 mt-8 md:grid-cols-2 lg:grid-cols-3">
+
+      <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <DashboardCard
           title="🎯 Today's Mission"
           description="Complete React Basics"
@@ -68,6 +121,11 @@ const { xp, level, streak } = progress;
           description="Latest Cyber Security Opportunities"
         />
       </div>
+
+     <RecentActivityCard
+  activities={recentActivities}
+/>
+
       <h2 className="mt-10 mb-4 text-2xl font-bold text-cyan-400">
   🏆 Achievements
 </h2>
@@ -88,6 +146,12 @@ const { xp, level, streak } = progress;
     unlocked={false}
   />
 </div>
+
+<LearningStatsCard
+  lessons={3}
+  quizzes={2}
+  achievements={2}
+/>
 
 <h2 className="mt-10 mb-4 text-2xl font-bold text-cyan-400">
   📅 Daily Missions
