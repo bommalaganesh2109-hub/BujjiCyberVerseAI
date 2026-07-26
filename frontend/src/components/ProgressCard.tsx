@@ -11,8 +11,12 @@ function ProgressCard({
   maxXp,
   streak,
 }: ProgressCardProps) {
-  const currentXp = xp % maxXp || maxXp;
-const percentage = (currentXp / maxXp) * 100;
+  const currentXp = xp % maxXp;
+
+const percentage =
+  currentXp === 0 && xp > 0
+    ? 100
+    : (currentXp / maxXp) * 100;
 
   return (
     <div className="bg-gray-900 border border-gray-700 rounded-xl p-6">
@@ -31,13 +35,15 @@ const percentage = (currentXp / maxXp) * 100;
 />
       </div>
 
-      <p className="mt-3">
-        XP : {currentXp} / {maxXp}
+      <div className="mt-3">
+  <p>
+    XP : {currentXp} / {maxXp}
+  </p>
 
-        <p className="mt-1 text-sm text-gray-400">
-  Total XP : {xp}
-</p>
-      </p>
+  <p className="mt-1 text-sm text-gray-400">
+    Total XP : {xp}
+  </p>
+</div>
 
       <p className="mt-2">
         🔥 Daily Streak : {streak} Days

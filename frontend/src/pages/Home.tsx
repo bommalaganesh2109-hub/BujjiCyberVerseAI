@@ -7,17 +7,22 @@ import DashboardCard from "../components/DashboardCard";
 import ProgressCard from "../components/ProgressCard";
 import AchievementCard from "../components/AchievementCard";
 import DailyMissionCard from "../components/DailyMissionCard";
-import { initialDailyMissions } from "../data/dailyMissions";
+import { initialDailyMissions } from "../data/DailyMissions";
 
 function Home() {
 
-const progress = useContext(UserProgressContext);
+const context = useContext(UserProgressContext);
 
-if (!progress) {
+if (!context) {
   return <p>Loading...</p>;
 }
 
-const { xp, level, streak, addXp } = progress;
+const {
+  progress,
+  addXp,
+} = context;
+
+const { xp, level, streak } = progress;
 
   return (
     <>
