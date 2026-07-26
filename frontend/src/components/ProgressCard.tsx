@@ -11,7 +11,8 @@ function ProgressCard({
   maxXp,
   streak,
 }: ProgressCardProps) {
-  const percentage = (xp / maxXp) * 100;
+  const currentXp = xp % maxXp || maxXp;
+const percentage = (currentXp / maxXp) * 100;
 
   return (
     <div className="bg-gray-900 border border-gray-700 rounded-xl p-6">
@@ -25,13 +26,17 @@ function ProgressCard({
 
       <div className="w-full bg-gray-700 rounded-full h-4 mt-4">
         <div
-          className="bg-cyan-400 h-4 rounded-full"
-          style={{ width: `${percentage}%` }}
-        />
+  className="bg-cyan-400 h-4 rounded-full transition-all duration-700 ease-in-out"
+  style={{ width: `${percentage}%` }}
+/>
       </div>
 
       <p className="mt-3">
-        XP : {xp} / {maxXp}
+        XP : {currentXp} / {maxXp}
+
+        <p className="mt-1 text-sm text-gray-400">
+  Total XP : {xp}
+</p>
       </p>
 
       <p className="mt-2">

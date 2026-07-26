@@ -12,6 +12,10 @@ import Python from "./pages/Python";
 import English from "./pages/English";
 import Labs from "./pages/Labs";
 import Jobs from "./pages/Jobs";
+import OSIModel from "./pages/networking/OSIModel";
+import TCPIP from "./pages/networking/TCPIP";
+import IPAddressing from "./pages/networking/IPAddressing";
+import PortsProtocols from "./pages/networking/PortsProtocols";
 
 function App() {
   return (
@@ -25,6 +29,10 @@ function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/kali-linux" element={<KaliLinux />} />
             <Route path="/networking" element={<Networking />} />
+            <Route path="/networking/osi-model" element={<OSIModel />} />
+            <Route path="/networking/tcp-ip" element={<TCPIP />} />
+            <Route path="/networking/ip-addressing" element={<IPAddressing />} />
+            <Route path="/networking/ports-protocols" element={<PortsProtocols />} />
             <Route path="/soc" element={<SOC />} />
             <Route path="/python" element={<Python />} />
             <Route path="/english" element={<English />} />

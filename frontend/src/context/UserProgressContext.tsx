@@ -1,47 +1,94 @@
-import { createContext, useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import {
+  createContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 
+import type { UserProgress } from "../types/user";
+import {
+  defaultProgress,
+  getProgress,
+  saveProgress,
+} from "../services/storageService";
+
+import { addXp as xpEngine } from "../utils/xpEngine";
 
 type UserProgressContextType = {
-  xp: number;
-  level: number;
-  streak: number;
+  progress: UserProgress;
+
   addXp: (amount: number) => void;
+
+  completeLesson: (lessonId: string) => void;
+
+  completeQuiz: (quizId: string) => void;
+
+  resetProgress: () => void;
 };
 
 export const UserProgressContext =
   createContext<UserProgressContextType | null>(null);
 
-type UserProgressProviderProps = {
+type Props = {
   children: ReactNode;
 };
 
 export function UserProgressProvider({
   children,
-}: UserProgressProviderProps) {
-  const [xp, setXp] = useState(() => {
-  const savedXp = localStorage.getItem("xp");
-  return savedXp ? Number(savedXp) : 120;
-});
-  const [streak] = useState(3);
-
-  const level = Math.floor(xp / 500) + 1;
+}: Props) {
+  const [progress, setProgress] =
+    useState<UserProgress>(getProgress());
 
   useEffect(() => {
-  localStorage.setItem("xp", xp.toString());
-}, [xp]);
+    saveProgress(progress);
+  }, [progress]);
 
   const addXp = (amount: number) => {
-    setXp((prevXp) => prevXp + amount);
+    setProgress((prev) => xpEngine(prev, amount));
+  };
+
+  const completeLesson = (lessonId: string) => {
+    setProgress((prev) => {
+      if (prev.completedLessons.includes(lessonId))
+        return prev;
+
+      return {
+        ...xpEngine(prev, 5),
+        completedLessons: [
+          ...prev.completedLessons,
+          lessonId,
+        ],
+      };
+    });
+  };
+
+  const completeQuiz = (quizId: string) => {
+    setProgress((prev) => {
+      if (prev.completedQuizzes.includes(quizId))
+        return prev;
+
+      return {
+        ...xpEngine(prev, 10),
+        completedQuizzes: [
+          ...prev.completedQuizzes,
+          quizId,
+        ],
+      };
+    });
+  };
+
+  const resetProgress = () => {
+    setProgress(defaultProgress);
   };
 
   return (
     <UserProgressContext.Provider
       value={{
-        xp,
-        level,
-        streak,
+        progress,
         addXp,
+        completeLesson,
+        completeQuiz,
+        resetProgress,
       }}
     >
       {children}
